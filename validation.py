@@ -6,7 +6,7 @@ DATE_FORMAT = "%Y-%m-%d"
 def validate_task_title(title):
     if not isinstance(title, str) or not title.strip():
         raise ValueError("Task title cannot be empty")
-    if len(title.strip()) > 100:
+    if len(title) > 100:
         raise ValueError("Task title cannot exceed 100 characters")
     return True
 
