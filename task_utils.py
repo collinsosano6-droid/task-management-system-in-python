@@ -1,12 +1,11 @@
-from task_manager.validation import (
+from .validation import (
     validate_task_title,
     validate_task_description,
     validate_due_date,
     parse_due_date,
 )
 
-# Sample task provided with the project (added directly, so the
-# "no past due dates" rule only applies to tasks added through add_task).
+# Sample task from the project brief (for reference/testing; not pre-loaded).
 task = {
     "title": "Groceries",
     "description": "Shop at Market Basket for food",
@@ -14,7 +13,8 @@ task = {
     "completed": True,
 }
 
-tasks = [task]
+# The list starts empty, so the first task you add gets ID 1.
+tasks = []
 
 
 def add_task(title, description, due_date):
