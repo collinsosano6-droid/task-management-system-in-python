@@ -1,4 +1,4 @@
-from .validation import (
+from task_manager.validation import (
     validate_task_title,
     validate_task_description,
     validate_due_date,
@@ -36,7 +36,7 @@ def add_task(title, description, due_date):
     return True
 
 
-def mark_task_as_complete(task_id):
+def mark_task_as_complete(task_id, tasks=tasks):
     try:
         position = int(task_id)
     except (TypeError, ValueError):
@@ -57,7 +57,7 @@ def mark_task_as_complete(task_id):
     return True
 
 
-def view_pending_tasks():
+def view_pending_tasks(tasks=tasks):
     pending = [(i, t) for i, t in enumerate(tasks, start=1) if not t["completed"]]
     if not pending:
         print("No pending tasks.")
@@ -69,12 +69,9 @@ def view_pending_tasks():
     return [t for _, t in pending]
 
 
-def calculate_progress():
+def calculate_progress(tasks=tasks):
+    """Return the percentage of completed tasks (0 if there are no tasks)."""
     if not tasks:
-        print("Progress: 0.0% (no tasks yet)")
-        return 0.0
-
-    completed = sum(1 for t in tasks if t["completed"])
-    progress = completed / len(tasks) * 100
-    print(f"Progress: {progress:.1f}% ({completed} of {len(tasks)} tasks completed)")
-    return progress
+        return 0
+    completed = sum(1 for t in tasks if t.get("completed", False))
+    return completed / len(tasks) * 100
