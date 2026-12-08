@@ -4,7 +4,9 @@ DATE_FORMAT = "%Y-%m-%d"
 
 
 def validate_task_title(title):
-    if not isinstance(title, str) or not title.strip():
+    if not isinstance(title, str):
+        raise ValueError("Task title must be a string")
+    if len(title.strip()) == 0:
         raise ValueError("Task title cannot be empty")
     if len(title) > 100:
         raise ValueError("Task title cannot exceed 100 characters")
@@ -27,6 +29,8 @@ def parse_due_date(due_date):
     if isinstance(due_date, date):
         return due_date
     if isinstance(due_date, str):
+        if len(due_date.strip()) != 10:
+            raise ValueError("Due date must be a valid date in YYYY-MM-DD format")
         try:
             return datetime.strptime(due_date.strip(), DATE_FORMAT).date()
         except ValueError:
@@ -35,7 +39,7 @@ def parse_due_date(due_date):
 
 
 def validate_due_date(due_date):
-    # Only checks that the date is valid; past dates are allowed.
+    # Checks that the date is valid; past dates are allowed.
     if due_date is not None:
         parse_due_date(due_date)
     return True
