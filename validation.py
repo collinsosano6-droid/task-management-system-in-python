@@ -17,8 +17,8 @@ def validate_task_description(description):
     if description is not None:
         if not isinstance(description, str):
             raise ValueError("Task description must be a string")
-        if len(description) > 1000:
-            raise ValueError("Task description cannot exceed 1000 characters")
+        if len(description) > 500:
+            raise ValueError("Task description cannot exceed 500 characters")
     return True
 
 
