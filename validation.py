@@ -35,8 +35,7 @@ def parse_due_date(due_date):
 
 
 def validate_due_date(due_date):
+    # Only checks that the date is valid; past dates are allowed.
     if due_date is not None:
-        parsed = parse_due_date(due_date)
-        if parsed < date.today():
-            raise ValueError("Due date cannot be in the past")
+        parse_due_date(due_date)
     return True
